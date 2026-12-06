@@ -146,7 +146,21 @@ section.cat{padding-top:44px}
 .lb .cap p{margin:0;color:var(--muted);font-size:15px}
 .lb .x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;cursor:pointer}
 @media (min-width:700px){.item.has-foto{grid-template-columns:minmax(0,1fr) 104px}.thumb{width:104px;height:104px}.routes{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+  /* animações de rolagem: cada bloco sobe e aparece ao entrar na tela */
+  .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .cat h2::after{width:0;transition:width .8s .25s cubic-bezier(.2,.7,.2,1)}
+  .js .cat.in h2::after{width:44px}
+  .js .card.rv{transform:translateX(40px)}
+  .js .card.rv.in{transform:none}
+  .hero .wrap>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.48s}
+  @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .hero video{will-change:transform}
+  .thumb img,.card img{transition:transform .5s ease}
+  .thumb:hover img,.card:hover img{transform:scale(1.06)}
+}
 </style>
 </head>
 <body>
@@ -352,6 +366,17 @@ var CARDAPIO = [
   const setActive=id=>links.forEach(a=>{const on=a.dataset.id===id;if(on){a.setAttribute('aria-current','true');const r=a.getBoundingClientRect(),pr=tabs.getBoundingClientRect();if(r.left<pr.left||r.right>pr.right)tabs.scrollLeft+=r.left-pr.left-20}else a.removeAttribute('aria-current')});
   if('IntersectionObserver' in window){const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('section.cat').forEach(s=>sio.observe(s))}
 
+  // animações de rolagem
+  if(!reduce&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('js');
+    const els=[...document.querySelectorAll('.feat h2,.feat .sub,.card,.cat,.cat header,.item,.tbl .r,.explain,.pair,.hh-btn,.dishvid,.about .wrap>*')];
+    els.forEach(el=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.classList.add('rv');el.style.setProperty('--d',Math.min(sib,6)*0.06+'s')});
+    const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(el=>rio.observe(el));
+    // vídeo do topo se move mais devagar que a página (efeito de profundidade)
+    const hv=document.getElementById('reel');let tick=false;
+    addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY;if(y<innerHeight)hv.style.transform='translateY('+(y*0.35)+'px) scale(1.05)';tick=false})},{passive:true});
+  }
   // voltar ao topo
   const t=document.getElementById('totop');const upd=()=>t.classList.toggle('on',scrollY>900);addEventListener('scroll',upd,{passive:true});upd();
   t.addEventListener('click',()=>scrollTo({top:0}));
