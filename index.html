@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cardápio Taberna Lusitana</title>
 <meta name="description" content="Cardápio da Taberna Lusitana Curitiba: menus degustação, harmonizações de vinho, entradas e tapas para partilhar, bacalhau em Saithe e Gadus morhua, cataplana, fumados e carnes, fondue e sobremesas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cardápio · Taberna Lusitana Curitiba">
+<meta property="og:description" content="Restaurante de vinícola portuguesa: bacalhau, cataplana, tapas para partilhar e harmonizações de vinho.">
+<meta property="og:image" content="https://loreny17.github.io/Taberna-cardapio/compartilhar.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://loreny17.github.io/Taberna-cardapio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#333333">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700;800&family=Montserrat:wght@500;600;700&display=swap">
@@ -74,7 +84,7 @@ section.cat{padding-top:28px;scroll-margin-top:calc(70px + env(safe-area-inset-t
 .vf:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lb{border:0;padding:0;margin:auto;max-width:min(92vw,560px);width:100%;background:var(--surface);color:var(--fg);border-radius:16px;overflow:hidden}
 .lb::backdrop{background:rgba(0,0,0,.78)}
-.lb img{display:block;width:100%;max-height:70vh;object-fit:cover}
+.lb img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#1b1a19}
 .lb .cap{padding:14px 18px 18px;display:grid;gap:4px}
 .lb .cap b{font-family:var(--display);font-size:19px}
 .lb .cap p{margin:0;color:var(--muted);font-size:15px}
@@ -115,6 +125,9 @@ section.cat{padding-top:28px;scroll-margin-top:calc(70px + env(safe-area-inset-t
 .cta span{color:var(--band-fg);font-size:14px;line-height:1.3}
 .cta span b{display:block;font-family:var(--display);font-size:17px}
 .cta a{flex:none;background:var(--terracota);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 18px;border-radius:8px}
+.foot a{color:var(--accent);font-weight:700}
+.totop{position:fixed;right:max(16px, env(safe-area-inset-right, 0px));bottom:calc(84px + env(safe-area-inset-bottom, 0px));z-index:8;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 </style>
 
@@ -173,10 +186,12 @@ section.cat{padding-top:28px;scroll-margin-top:calc(70px + env(safe-area-inset-t
   <div class="foot">
     <span>Tem alergia a algum ingrediente ou alimento? Avise a nossa equipe, que ajudamos a escolher as melhores opções do cardápio.</span>
     <span>Não perca também o nosso happy hour: de quarta a sábado, das 17h às 19h, com combos especiais.</span>
-    <span>Av. Sete de Setembro, 6607 · no Seminário, pertinho do Batel · Curitiba</span>
+    <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Taberna%20Lusitana%2C%20Av.%20Sete%20de%20Setembro%2C%206607%2C%20Curitiba" target="_blank" rel="noopener">Av. Sete de Setembro, 6607</a> · no Seminário, pertinho do Batel · Curitiba (abre no mapa)</span>
     <span>Reservas pelo WhatsApp (41) 99816-3838</span>
   </div>
 </main>
+
+<button type="button" class="totop" id="totop" aria-label="Voltar ao início">↑</button>
 
 <div class="cta">
   <div class="wrap">
@@ -261,7 +276,7 @@ var CARDAPIO = [
     { nome:"Combo da Taberna: Pastel de Nata & Ginjinha", foto:"fotos/combo-nata-ginjinha.jpg", fotoAlt:"Cálice de ginjinha portuguesa ao lado de um pastel de nata", desc:"Pastel de nata com um cálice de ginjinha portuguesa.", preco:"39,00", tag:"novo" },
     { nome:"Combo da Taberna: Baba de Camelo & Licor de Cassis", desc:"Baba de camelo com um cálice de licor de cassis.", preco:"39,00", tag:"novo" }
   ], rodape:"Peça com um cálice: Extra Dry, Moscatel, Porto Tawny ou Porto Ruby." },
-  { id:"bebidas", titulo:"Águas, refrescos e drinks sem álcool", itens:[
+  { id:"bebidas", titulo:"Águas, refrescos e drinks sem álcool", aba:"Bebidas", itens:[
     { nome:"Água sem gás", desc:"500 ml.", preco:"10,00" },
     { nome:"Água com gás", preco:"10,00" },
     { nome:"Suco de Laranja Natural", desc:"Opção com gengibre.", preco:"15,00" },
@@ -307,7 +322,7 @@ var CARDAPIO = [
   }
   var tabs=document.getElementById('tabs'), menu=document.getElementById('menu'), html='', th='';
   CARDAPIO.forEach(function(c,i){
-    th+='<a class="tab" href="#'+c.id+'" data-id="'+c.id+'"'+(i===0?' aria-current="true"':'')+'>'+esc(c.titulo)+'</a>';
+    th+='<a class="tab" href="#'+c.id+'" data-id="'+c.id+'"'+(i===0?' aria-current="true"':'')+'>'+esc(c.aba||c.titulo)+'</a>';
     html+='<section class="cat" id="'+c.id+'"><h2>'+esc(c.titulo)+'</h2>';
     if(c.nota) html+='<p class="note">'+esc(c.nota)+'</p>';
     if(c.video) html+='<figure class="dishvid"><video muted loop playsinline preload="none" poster="'+esc(c.video.capa)+'" aria-label="'+esc(c.video.alt)+'"><source src="'+esc(c.video.mp4)+'" type="video/mp4"><source src="'+esc(c.video.webm)+'" type="video/webm"></video><button type="button" class="vbtn" aria-label="Tocar vídeo">▶</button></figure>';
@@ -349,6 +364,11 @@ var CARDAPIO = [
         new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!userPaused)play();}else if(!v.paused){v.pause();}});},{threshold:.3}).observe(v);
       }
     });
+  })();
+  (function(){var t=document.getElementById('totop'); if(!t)return;
+    function upd(){t.classList.toggle('on',window.scrollY>900);}
+    window.addEventListener('scroll',upd,{passive:true}); upd();
+    t.addEventListener('click',function(){window.scrollTo({top:0});});
   })();
   var links=[].slice.call(tabs.querySelectorAll('.tab'));
   function setActive(id){
