@@ -17,161 +17,165 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700;800&family=Montserrat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
+/* VOICE: restaurante de vinícola, caloroso e elegante, como uma carta impressa de casa portuguesa.
+   IDEA: a carta de mesa: nome, linha pontilhada, preço; fotos grandes só onde vendem o prato.
+   PICTURE: abertura com o vídeo da casa em tela cheia, depois uma faixa de destaques com fotos grandes.
+   COLOUR and TYPE: grafite, bege e terracota do manual; Open Sans nos títulos, Montserrat no texto.
+   LAYOUT: uma coluna de leitura, abas fixas, destaques em carrossel, rodapé escuro com reserva e mapa. */
 :root{
-  --terracota:#B25538; --bege:#D4BD94; --grafite:#333333; --cinza:#CCCCCC;
-  --bg:#F6F0E6; --surface:#FFFDF9; --fg:#333333; --muted:#6b625a; --line:#e2d5bd;
-  --accent:#B25538; --accent-fg:#FFFFFF; --chip:#EADCC3; --band:#333333; --band-fg:#F6F0E6; --hi:#F3E6D2;
-  --display:"Open Sans","Segoe UI",Arial,sans-serif;
-  --body:"Montserrat","Segoe UI",Arial,sans-serif;
+  --terra:#B25538; --bege:#D4BD94; --graf:#2b2927;
+  --bg:#F7F2EA; --paper:#FFFDF9; --ink:#2b2927; --muted:#6e655c; --line:#e4d8c4; --soft:#EFE5D3;
+  --accent:#B25538; --accent-ink:#fff;
+  --display:"Open Sans","Segoe UI",Arial,sans-serif; --body:"Montserrat","Segoe UI",Arial,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#242221; --surface:#2e2b29; --fg:#F1E8D8; --muted:#c6b89f; --line:#45403a;
-  --accent:#D4704F; --accent-fg:#1d1c1b; --chip:#3a3632; --band:#1b1a19; --band-fg:#F1E8D8; --hi:#3a302a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#242221; --surface:#2e2b29; --fg:#F1E8D8; --muted:#c6b89f; --line:#45403a;
-  --accent:#D4704F; --accent-fg:#1d1c1b; --chip:#3a3632; --band:#1b1a19; --band-fg:#F1E8D8; --hi:#3a302a; color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:500;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#1f1d1b;--paper:#282523;--ink:#F2EADC;--muted:#c2b49c;--line:#3d3833;--soft:#332f2b;--accent:#D9774F;--accent-ink:#1b1918;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1f1d1b;--paper:#282523;--ink:#F2EADC;--muted:#c2b49c;--line:#3d3833;--soft:#332f2b;--accent:#D9774F;--accent-ink:#1b1918;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+.wrap{max-width:780px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+button{font:inherit}
 
-.head{background:var(--band);color:var(--band-fg)}
-.head .wrap{padding-block:28px 24px;display:grid;gap:6px}
-.head .kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--bege)}
-.head h1{font-size:32px;font-weight:800}
-.head p{font-size:15px;opacity:.85;margin:0}
-.head .wrap.has-video{grid-template-columns:1fr;align-items:center;gap:18px}
-.head .txt{display:grid;gap:6px}
-.reel{position:relative;justify-self:center;width:min(56vw,210px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1b1a19;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.reel video{display:block;width:100%;height:100%;object-fit:cover}
-.reel button{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:15px;line-height:38px;cursor:pointer}
-.reel button:focus-visible{outline:2px solid var(--bege);outline-offset:2px}
-.dishvid{position:relative;margin:4px auto 14px;width:min(62vw,240px);border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#1b1a19}
-.dishvid video{display:block;width:100%;height:100%;object-fit:cover}
-.dishvid .vbtn{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:15px;line-height:38px;cursor:pointer}
-.dishvid .vbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (min-width:640px){.head .wrap.has-video{grid-template-columns:1fr auto}.reel{width:210px;justify-self:end}}
+/* abertura */
+.hero{position:relative;min-height:min(78vh,640px);display:grid;align-items:end;color:#fff;background:#1b1a19;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,17,.15) 0%,rgba(20,18,17,.35) 45%,rgba(20,18,17,.92) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:calc(40px + env(safe-area-inset-top,0px)) 36px;display:grid;gap:12px}
+.hero small{font-size:13px;font-weight:600;color:var(--bege)}
+.hero h1{font-size:clamp(40px,10vw,64px);font-weight:800;letter-spacing:-.01em}
+.hero p{margin:0;max-width:34em;font-size:16px;color:#efe6d6}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+.btn.pri{background:var(--terra);color:#fff}
+.btn.sec{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.hero .vbtn{position:absolute;z-index:2;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;cursor:pointer}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#e6dccb;margin-top:6px}
 
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
-.tabs{position:sticky;top:env(safe-area-inset-top, 0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+/* abas */
+.tabs{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.tabs .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
 .tabs .wrap::-webkit-scrollbar{display:none}
-.tab{flex:none;font-family:var(--body);font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;background:var(--chip);color:var(--fg);text-decoration:none;white-space:nowrap}
-.tab[aria-current="true"]{background:var(--accent);color:var(--accent-fg)}
+.tab{flex:none;padding:18px 0 15px;font-weight:600;font-size:15px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-current=true]{color:var(--ink);border-color:var(--accent)}
 
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding-block:18px 4px;font-size:14px;color:var(--muted)}
-.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--accent);color:var(--accent-fg);vertical-align:2px}
-.badge.alt{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
-.badge.veg{background:transparent;color:#4d7a3a;box-shadow:inset 0 0 0 1.5px #4d7a3a}
+/* destaques */
+.feat{padding:36px 0 8px}
+.feat h2{font-size:22px;font-weight:800}
+.feat .sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(70vw,240px);scroll-snap-align:start;background:var(--paper);border-radius:16px;overflow:hidden;border:0;padding:0;text-align:left;cursor:zoom-in;color:var(--ink);box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(60,40,20,.35)}
+.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.card div{padding:12px 14px 14px;display:grid;gap:2px}
+.card b{font-family:var(--display);font-size:16px;line-height:1.25}
+.card span{font-weight:700;color:var(--accent);font-size:15px}
 
-section.cat{padding-top:28px;scroll-margin-top:calc(70px + env(safe-area-inset-top, 0px))}
-.cat h2{font-size:26px;font-weight:800;color:var(--accent)}
-.cat .note{font-size:15px;color:var(--muted);margin:6px 0 0}
-.list{margin:14px 0 0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.item{padding:16px 18px;display:grid;gap:4px;border-top:1px solid var(--line)}
-.item:first-child{border-top:0}
-.item.has-foto{grid-template-columns:64px minmax(0,1fr);column-gap:14px;align-items:start}
-.item.has-foto>.body{display:grid;gap:4px;min-width:0}
-.thumb{width:64px;height:64px;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--chip);position:relative}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.thumb::after{content:"+";position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:18px;text-align:center;font-weight:700}
-.thumb:focus-visible,.name-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.name-btn{all:unset;cursor:zoom-in;font-family:var(--display);font-weight:700;font-size:18px;text-decoration:underline dotted var(--accent);text-underline-offset:4px;text-decoration-thickness:2px}
-.vf{all:unset;display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--accent);cursor:zoom-in;padding:4px 10px;border:1px solid var(--accent);border-radius:999px}
-.vf:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.lb{border:0;padding:0;margin:auto;max-width:min(92vw,560px);width:100%;background:var(--surface);color:var(--fg);border-radius:16px;overflow:hidden}
-.lb::backdrop{background:rgba(0,0,0,.78)}
+/* seções */
+section.cat{padding-top:44px}
+.cat header{display:grid;gap:6px;padding-bottom:6px}
+.cat h2{font-size:clamp(26px,5vw,32px);font-weight:800}
+.cat h2::after{content:"";display:block;width:44px;height:3px;background:var(--accent);margin-top:12px;border-radius:2px}
+.cat .note{margin:4px 0 0;color:var(--muted);font-size:15px;max-width:40em}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.item.has-foto{grid-template-columns:minmax(0,1fr) 84px}
+.item:last-child{border-bottom:0}
+.item.has-foto .row{flex-direction:column;align-items:flex-start;gap:2px}.item.has-foto .row .dots{display:none}.item.has-foto .row .price{color:var(--accent)}
+.row{display:flex;align-items:baseline;gap:8px}
+.name{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.3}
+.dots{flex:1;min-width:16px;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.price{font-family:var(--display);font-weight:800;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.desc{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.opts{display:grid;gap:2px;margin-top:6px;font-size:14.5px;font-variant-numeric:tabular-nums}
+.opts span{display:flex;gap:8px;align-items:baseline}
+.opts b{font-family:var(--display);font-weight:800}
+.badge{display:inline-block;margin-bottom:6px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.badge.top{background:var(--accent);color:var(--accent-ink)}
+.badge.veg{color:#4d7a3a}
+.thumb{width:84px;height:84px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--soft);order:2}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.name-btn{all:unset;cursor:zoom-in;font-family:var(--display);font-weight:700;font-size:17px;line-height:1.3}
+.name-btn:focus-visible,.thumb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* tabela bacalhau */
+.tbl{margin-top:14px;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.tbl .price{font-size:15.5px}
+.tbl .h,.tbl .r{display:grid;grid-template-columns:minmax(0,1fr) 78px 84px;gap:10px;align-items:baseline;padding:14px 16px}
+.tbl .h{background:var(--soft);font-size:12.5px;font-weight:700;color:var(--muted)}
+.tbl .h span:nth-child(n+2),.tbl .r .price{text-align:right}
+.tbl .r{border-top:1px solid var(--line)}
+.tbl .c2{color:var(--accent)}
+.vf{all:unset;display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--accent);cursor:zoom-in}
+.explain{display:grid;gap:6px;margin-top:12px;font-size:14.5px;color:var(--muted)}
+.explain b{color:var(--ink)}
+.pair{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:14.5px}
+.hh-btn{margin-top:16px;width:100%}
+.dishvid{position:relative;margin:16px 0 4px;width:min(64vw,250px);border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:#1b1a19}
+.dishvid video{width:100%;height:100%;object-fit:cover;display:block}
+.dishvid .vb{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+
+/* rodapé */
+.about{margin-top:56px;background:var(--graf);color:#efe6d6}
+.about .wrap{padding-block:40px;display:grid;gap:14px}
+.about h2{font-size:26px;color:var(--bege)}
+.about p{margin:0;font-size:15px;color:#d9cfbf}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0}
+.routes span{border-top:2px solid var(--terra);padding-top:8px;font-size:13.5px;color:#cfc4b2}
+.routes b{display:block;font-family:var(--display);font-size:16px;color:#fff}
+.info{display:grid;gap:10px;font-size:15px;margin-top:8px}
+.info a{color:var(--bege);font-weight:700}
+.legal{font-size:13px;color:#a89d8c}
+
+.cta{position:fixed;inset:auto 0 0;z-index:9;background:var(--graf);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
+.cta span{color:#efe6d6;font-size:13.5px;line-height:1.3}
+.cta b{display:block;font-family:var(--display);font-size:16px;color:#fff}
+.totop{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:8;width:46px;height:46px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+
+.lb{border:0;padding:0;margin:auto;max-width:min(92vw,560px);width:100%;background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden}
+.lb::backdrop{background:rgba(0,0,0,.8)}
 .lb img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#1b1a19}
 .lb .cap{padding:14px 18px 18px;display:grid;gap:4px}
 .lb .cap b{font-family:var(--display);font-size:19px}
 .lb .cap p{margin:0;color:var(--muted);font-size:15px}
-.lb .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:40px;cursor:pointer}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-.name{font-family:var(--display);font-weight:700;font-size:18px}
-.price{font-family:var(--display);font-weight:800;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.desc{font-size:15px;color:var(--muted);margin:0}
-.opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px;font-size:15px;font-variant-numeric:tabular-nums}
-.opts b{font-family:var(--display);font-weight:800}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-
-.tbl .colhead,.tbl .trow{display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;gap:10px;align-items:baseline}
-.tbl .colhead{padding:12px 18px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--chip)}
-.tbl .colhead span:nth-child(n+2),.tbl .trow .price{text-align:right}
-.tbl .colhead .star{color:var(--accent)}
-.tbl .trow{padding:16px 18px;border-top:1px solid var(--line)}
-.tbl .trow .c2{color:var(--accent)}
-@media (max-width:380px){.tbl .colhead,.tbl .trow{grid-template-columns:minmax(0,1fr) 72px 88px}.tbl .trow .price{font-size:16px}}
-.explain{display:grid;gap:8px;margin-top:12px;font-size:15px;color:var(--muted)}
-.explain b{color:var(--fg)}
-
-.pair{margin-top:14px;padding:14px 18px;border-radius:12px;background:var(--chip);font-size:15px}
-.pair b{font-family:var(--display)}
-.hh-btn{display:block;margin-top:14px;text-align:center;background:var(--terracota);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 18px;border-radius:10px}
-.hh-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-
-.about{margin-top:40px;padding:24px 20px;border-radius:12px;background:var(--band);color:var(--band-fg);display:grid;gap:10px}
-.about h2{font-size:22px;color:var(--bege)}
-.about p{margin:0;font-size:15px;opacity:.9}
-.routes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.routes span{border:1px solid var(--bege);border-radius:8px;padding:8px 10px;font-size:13px}
-.routes b{display:block;color:var(--bege);font-family:var(--display);font-size:15px}
-
-.foot{padding-block:32px 16px;font-size:14px;color:var(--muted);display:grid;gap:6px}
-.cta{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--band);padding-bottom:env(safe-area-inset-bottom, 0px)}
-.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
-.cta span{color:var(--band-fg);font-size:14px;line-height:1.3}
-.cta span b{display:block;font-family:var(--display);font-size:17px}
-.cta a{flex:none;background:var(--terracota);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:13px 18px;border-radius:8px}
-.foot a{color:var(--accent);font-weight:700}
-.totop{position:fixed;right:max(16px, env(safe-area-inset-right, 0px));bottom:calc(84px + env(safe-area-inset-bottom, 0px));z-index:8;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
-.totop.on{opacity:1;pointer-events:auto}
-@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+.lb .x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;cursor:pointer}
+@media (min-width:700px){.item.has-foto{grid-template-columns:minmax(0,1fr) 104px}.thumb{width:104px;height:104px}.routes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
-
 </head>
 <body>
-<header class="head">
-  <div class="wrap has-video">
-    <div class="txt">
-      <span class="kicker">Taberna Lusitana Curitiba</span>
-      <h1>Cardápio</h1>
-      <p>Restaurante de vinícola portuguesa · comida para partilhar e harmonizações de vinho</p>
+<header class="hero">
+  <img class="bgimg" src="fotos/sequencia-tapas.jpg" alt="">
+  <div class="wrap">
+    <small>Restaurante de vinícola portuguesa · Curitiba</small>
+    <h1>Taberna Lusitana</h1>
+    <p>Comida portuguesa para partilhar, feita para harmonizar com os nossos próprios vinhos.</p>
+    <div class="acts">
+      <a class="btn pri" href="#degustacao">Ver cardápio</a>
+      <a class="btn sec" href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar mesa</a>
     </div>
-    <div class="reel">
-      <video id="reel" poster="video/taberna-video-capa.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo com pratos de bacalhau e a fachada da Taberna Lusitana">
-        <source src="video/taberna-video.mp4" type="video/mp4">
-        <source src="video/taberna-video.webm" type="video/webm">
-      </video>
-      <button type="button" id="reelBtn" aria-label="Pausar vídeo">❚❚</button>
-    </div>
+    <div class="facts"><span>Av. Sete de Setembro, 6607 · Seminário</span><span>Happy hour qua a sáb, 17h às 19h</span></div>
   </div>
 </header>
-<script>
-(function(){
-  var v=document.getElementById('reel'),b=document.getElementById('reelBtn');
-  if(!v||!b)return;
-  function sync(){var p=v.paused;b.textContent=p?'▶':'❚❚';b.setAttribute('aria-label',p?'Tocar vídeo':'Pausar vídeo');}
-  try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}}catch(e){}
-  b.addEventListener('click',function(){if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){});}else{v.pause();}});
-  v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
-})();
-</script>
 
 <nav class="tabs" aria-label="Categorias do cardápio"><div class="wrap" id="tabs"></div></nav>
 
 <main class="wrap">
-  <div class="legend">
-    <span><span class="badge">Imperdível</span></span>
-    <span><span class="badge alt">Especial da casa</span></span>
-    <span><span class="badge alt">Novo</span></span>
-    <span><span class="badge veg">Vegetariano</span></span>
+  <div class="feat">
+    <h2>Os favoritos da casa</h2>
+    <p class="sub">Toque na foto para ver maior.</p>
+    <div class="rail" id="rail"></div>
   </div>
   <div id="menu"></div>
+</main>
 
-  <div class="about">
+<footer class="about">
+  <div class="wrap">
     <h2>Rotas de Sabores</h2>
     <p>Somos uma empresa familiar portuguesa. Criamos pratos que harmonizam com os nossos próprios vinhos, seguindo quatro rotas:</p>
     <div class="routes">
@@ -180,34 +184,21 @@ section.cat{padding-top:28px;scroll-margin-top:calc(70px + env(safe-area-inset-t
       <span><b>Carnes</b>com vinhos intensos</span>
       <span><b>Queijos e fumados</b>com reservas e fortificados</span>
     </div>
-    <p>Tudo é preparado na hora, com os melhores ingredientes portugueses.</p>
+    <div class="info">
+      <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Taberna%20Lusitana%2C%20Av.%20Sete%20de%20Setembro%2C%206607%2C%20Curitiba" target="_blank" rel="noopener">Av. Sete de Setembro, 6607</a> · no Seminário, pertinho do Batel</span>
+      <span>Reservas pelo WhatsApp <a href="https://wa.me/5541998163838" target="_blank" rel="noopener">(41) 99816-3838</a></span>
+    </div>
+    <p class="legal">Tem alergia a algum ingrediente? Avise a nossa equipe, que ajudamos a escolher. Tudo é preparado na hora, com os melhores ingredientes portugueses.</p>
   </div>
-
-  <div class="foot">
-    <span>Tem alergia a algum ingrediente ou alimento? Avise a nossa equipe, que ajudamos a escolher as melhores opções do cardápio.</span>
-    <span>Não perca também o nosso happy hour: de quarta a sábado, das 17h às 19h, com combos especiais.</span>
-    <span><a href="https://www.google.com/maps/search/?api=1&amp;query=Taberna%20Lusitana%2C%20Av.%20Sete%20de%20Setembro%2C%206607%2C%20Curitiba" target="_blank" rel="noopener">Av. Sete de Setembro, 6607</a> · no Seminário, pertinho do Batel · Curitiba (abre no mapa)</span>
-    <span>Reservas pelo WhatsApp (41) 99816-3838</span>
-  </div>
-</main>
+</footer>
 
 <button type="button" class="totop" id="totop" aria-label="Voltar ao início">↑</button>
-
-<div class="cta">
-  <div class="wrap">
-    <span><b>Reserve sua mesa</b>WhatsApp (41) 99816-3838</span>
-    <a href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar</a>
-  </div>
-</div>
+<div class="cta"><div class="wrap">
+  <span><b>Reserve sua mesa</b>WhatsApp (41) 99816-3838</span>
+  <a class="btn pri" href="https://wa.me/5541998163838?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa." target="_blank" rel="noopener">Reservar</a>
+</div></div>
 
 <script>
-/* ============================================================
-   EDITE AQUI O CARDÁPIO
-   Preço: escreva só o número, com vírgula: "99,90".
-   tag: "imperdivel" · "especial" · "veg"
-   Para preços por tamanho: opcoes:[["2 pessoas","239,90"],["4 pessoas","389,90"]]
-   Para tabela de duas colunas (bacalhau, chás): colunas no tópico e precos:["a","b"] em cada prato.
-   ============================================================ */
 var CARDAPIO = [
   { id:"degustacao", titulo:"Menus degustação", nota:"Três pratos servidos um após o outro, para conhecer a casa. Preços por pessoa, exceto a Sequência de Bacalhau, que serve até 2 pessoas.", itens:[
     { nome:"Sequência 3 Tapas da Estação", foto:"fotos/sequencia-tapas.jpg", fotoAlt:"Tábua com tapas da estação: vinagrete, queijo, presunto e torrada, ao lado de uma taça de vinho tinto", fotoLegenda:"Na foto, um exemplo. As tapas mudam conforme a estação.", desc:"Três tapas da estação, servidas uma após a outra. Pergunte à nossa equipe quais são as de hoje.", preco:"89,00", tag:"novo" },
@@ -290,100 +281,76 @@ var CARDAPIO = [
     { nome:"Refresca Madalena (versão sem álcool)", desc:"Com limão, manjericão e soda.", preco:"20,00", tag:"novo" }
   ]}
 ];
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const money=v=>"R$ "+esc(v);
+  const TAGS={novo:'<span class="badge">Novo</span>',imperdivel:'<span class="badge top">Imperdível</span>',especial:'<span class="badge">Especial da casa</span>',veg:'<span class="badge veg">Vegetariano</span>'};
+  const FOTOS=[];
+  const addFoto=it=>(FOTOS.push({src:it.foto,alt:it.fotoAlt||it.nome,nome:it.nome,desc:it.fotoLegenda||it.desc||''}),FOTOS.length-1);
+  const nameHtml=(k,it)=>k>=0?`<button type="button" class="name-btn" data-foto="${k}">${esc(it.nome)}</button>`:`<span class="name">${esc(it.nome)}</span>`;
+  const list=itens=>'<ul class="list">'+itens.map(it=>{
+    const k=it.foto?addFoto(it):-1;
+    return `<li class="item${k>=0?' has-foto':''}"><div>${TAGS[it.tag]||''}<div class="row">${nameHtml(k,it)}${it.preco?`<span class="dots"></span><span class="price">${money(it.preco)}</span>`:''}</div>`+
+      (it.desc?`<p class="desc">${esc(it.desc)}</p>`:'')+
+      (it.opcoes?`<div class="opts">${it.opcoes.map(o=>`<span>${esc(o[0])}<span class="dots"></span><b>${money(o[1])}</b></span>`).join('')}</div>`:'')+
+      `</div>${k>=0?`<button type="button" class="thumb" data-foto="${k}" aria-label="Ver foto: ${esc(it.nome)}"><img src="${esc(it.foto)}" alt="" loading="lazy"></button>`:''}</li>`;
+  }).join('')+'</ul>';
+  const table=(cols,itens)=>`<div class="tbl"><div class="h"><span>Receita</span><span>${esc(cols[0])}</span><span class="c2">${esc(cols[1])}</span></div>`+itens.map(it=>{
+    const k=it.foto?addFoto(it):-1;
+    return `<div class="r"><div>${nameHtml(k,it)}${it.desc?`<p class="desc">${esc(it.desc)}</p>`:''}${k>=0?`<button type="button" class="vf" data-foto="${k}">Ver foto</button>`:''}</div><span class="price">${money(it.precos[0])}</span><span class="price c2">${money(it.precos[1])}</span></div>`;
+  }).join('')+'</div>';
 
-/* ===== não precisa editar daqui para baixo ===== */
-(function(){
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-  function money(v){return "R$ "+esc(v);}
-  var TAGS={novo:'<span class="badge alt">Novo</span>',imperdivel:'<span class="badge">Imperdível</span>',especial:'<span class="badge alt">Especial da casa</span>',veg:'<span class="badge veg">Vegetariano</span>'};
-  var FOTOS=[];
-  function addFoto(it){FOTOS.push({src:it.foto,alt:it.fotoAlt||it.nome,nome:it.nome,desc:it.fotoLegenda||it.desc||''});return FOTOS.length-1;}
-  function thumb(k,it){return '<button type="button" class="thumb" data-foto="'+k+'" aria-label="Ver foto: '+esc(it.nome)+'"><img src="'+esc(it.foto)+'" alt="" loading="lazy"></button>';}
-  function nameHtml(k,it){return k>=0?'<button type="button" class="name-btn" data-foto="'+k+'">'+esc(it.nome)+'</button>':'<span class="name">'+esc(it.nome)+'</span>';}
-  function list(itens){
-    var h='<ul class="list">';
-    itens.forEach(function(it){
-      var tag=TAGS[it.tag]||'';
-      var k=it.foto?addFoto(it):-1;
-      h+='<li class="item'+(k>=0?' has-foto':'')+'">'+(k>=0?thumb(k,it):'')+(k>=0?'<div class="body">':'')+(tag?'<div class="tags">'+tag+'</div>':'')+'<div class="row">'+nameHtml(k,it)+(it.preco?'<span class="price">'+money(it.preco)+'</span>':'')+'</div>';
-      if(it.desc) h+='<p class="desc">'+esc(it.desc)+'</p>';
-      if(it.opcoes) h+='<div class="opts">'+it.opcoes.map(function(o){return '<span>'+esc(o[0])+' · <b>'+money(o[1])+'</b></span>';}).join('')+'</div>';
-      h+=(k>=0?'</div>':'')+'</li>';
-    });
-    return h+'</ul>';
-  }
-  function table(cols,itens){
-    var h='<div class="list tbl"><div class="colhead"><span>Receita</span><span>'+esc(cols[0])+'</span><span class="c2 star">'+esc(cols[1])+'</span></div>';
-    itens.forEach(function(it){
-      var k=it.foto?addFoto(it):-1;
-      h+='<div class="trow"><div>'+nameHtml(k,it)+(it.desc?'<p class="desc">'+esc(it.desc)+'</p>':'')+(k>=0?'<button type="button" class="vf" data-foto="'+k+'">📷 Ver foto</button>':'')+'</div><span class="price">'+money(it.precos[0])+'</span><span class="price c2">'+money(it.precos[1])+'</span></div>';
-    });
-    return h+'</div>';
-  }
-  var tabs=document.getElementById('tabs'), menu=document.getElementById('menu'), html='', th='';
-  CARDAPIO.forEach(function(c,i){
-    th+='<a class="tab" href="#'+c.id+'" data-id="'+c.id+'"'+(i===0?' aria-current="true"':'')+'>'+esc(c.aba||c.titulo)+'</a>';
-    html+='<section class="cat" id="'+c.id+'"><h2>'+esc(c.titulo)+'</h2>';
-    if(c.nota) html+='<p class="note">'+esc(c.nota)+'</p>';
-    if(c.video) html+='<figure class="dishvid"><video muted loop playsinline preload="none" poster="'+esc(c.video.capa)+'" aria-label="'+esc(c.video.alt)+'"><source src="'+esc(c.video.mp4)+'" type="video/mp4"><source src="'+esc(c.video.webm)+'" type="video/webm"></video><button type="button" class="vbtn" aria-label="Tocar vídeo">▶</button></figure>';
-    html+= c.colunas ? table(c.colunas,c.itens) : list(c.itens);
-    if(c.explica) html+='<div class="explain">'+c.explica.map(function(e){return '<span><b>'+esc(e[0])+':</b> '+esc(e[1])+'</span>';}).join('')+'</div>';
-    if(c.extra) html+=table(c.extra.colunas,c.extra.itens).replace('<span>Receita</span>','<span>Chá e infusão</span>');
-    if(c.rodape) html+='<div class="pair">'+esc(c.rodape)+'</div>';
-    if(c.botao) html+='<a class="hh-btn" href="'+esc(c.botao.href)+'" target="_blank" rel="noopener">'+esc(c.botao.texto)+'</a>';
-    html+='</section>';
-  });
-  tabs.innerHTML=th; menu.innerHTML=html;
-  /* se uma foto ou vídeo ainda não estiver na pasta, esconde o espaço dela em vez de mostrar imagem quebrada */
-  [].forEach.call(menu.querySelectorAll('.thumb img'),function(img){img.addEventListener('error',function(){var li=img.closest('.item');var t=img.closest('.thumb');if(t)t.remove();if(li)li.classList.remove('has-foto');});});
-  [].forEach.call(document.querySelectorAll('video'),function(v){var ss=v.querySelectorAll('source');var last=ss[ss.length-1];if(last)last.addEventListener('error',function(){var box=v.closest('.reel,.dishvid');if(box)box.style.display='none';});});
-  /* abas rolam até a seção sem mudar o endereço (#), para o link compartilhado sempre abrir no início */
-  tabs.addEventListener('click',function(e){var a=e.target.closest('.tab'); if(!a)return; e.preventDefault(); var s=document.getElementById(a.getAttribute('data-id')); if(s)s.scrollIntoView({block:'start'});});
-  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} window.scrollTo(0,0); setTimeout(function(){window.scrollTo(0,0);},50);}
-  (function(){
-    var lb=document.createElement('dialog'); lb.className='lb'; lb.setAttribute('aria-label','Foto do prato');
-    lb.innerHTML='<button type="button" class="x" aria-label="Fechar">×</button><img alt=""><div class="cap"><b></b><p></p></div>';
-    document.body.appendChild(lb);
-    var im=lb.querySelector('img'), tb=lb.querySelector('.cap b'), tp=lb.querySelector('.cap p');
-    function open(k){var f=FOTOS[k]; if(!f)return; im.src=f.src; im.alt=f.alt; tb.textContent=f.nome; tp.textContent=f.desc; tp.style.display=f.desc?'':'none';
-      if(lb.showModal){try{lb.showModal();}catch(e){lb.setAttribute('open','');}}else{lb.setAttribute('open','');}}
-    function close(){if(lb.close){try{lb.close();}catch(e){}} lb.removeAttribute('open');}
-    menu.addEventListener('click',function(e){var b=e.target.closest('[data-foto]'); if(b){e.preventDefault(); open(+b.getAttribute('data-foto'));}});
-    lb.querySelector('.x').addEventListener('click',close);
-    lb.addEventListener('click',function(e){if(e.target===lb)close();});
-  })();
-  (function(){
-    var reduce=false; try{reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-    [].forEach.call(menu.querySelectorAll('.dishvid'),function(f){
-      var v=f.querySelector('video'), b=f.querySelector('.vbtn'), userPaused=false;
-      function sync(){var p=v.paused;b.textContent=p?'▶':'❚❚';b.setAttribute('aria-label',p?'Tocar vídeo':'Pausar vídeo');}
-      function play(){var r=v.play();if(r&&r.catch)r.catch(function(){});}
-      b.addEventListener('click',function(){if(v.paused){userPaused=false;play();}else{userPaused=true;v.pause();}});
-      v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
-      if(!reduce&&'IntersectionObserver' in window){
-        new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!userPaused)play();}else if(!v.paused){v.pause();}});},{threshold:.3}).observe(v);
-      }
-    });
-  })();
-  (function(){var t=document.getElementById('totop'); if(!t)return;
-    function upd(){t.classList.toggle('on',window.scrollY>900);}
-    window.addEventListener('scroll',upd,{passive:true}); upd();
-    t.addEventListener('click',function(){window.scrollTo({top:0});});
-  })();
-  var links=[].slice.call(tabs.querySelectorAll('.tab'));
-  function setActive(id){
-    links.forEach(function(a){
-      var on=a.getAttribute('data-id')===id;
-      if(on){a.setAttribute('aria-current','true'); var r=a.getBoundingClientRect(), pr=tabs.getBoundingClientRect(); if(r.left<pr.left||r.right>pr.right){tabs.scrollLeft+=r.left-pr.left-16;}}
-      else a.removeAttribute('aria-current');
-    });
-  }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting) setActive(e.target.id);});},{rootMargin:'-30% 0px -60% 0px'});
-    [].slice.call(document.querySelectorAll('section.cat')).forEach(function(s){io.observe(s);});
-  }
-})();
+  const tabs=document.getElementById('tabs'),menu=document.getElementById('menu'),rail=document.getElementById('rail');
+  tabs.innerHTML=CARDAPIO.map((c,i)=>`<a class="tab" href="#${c.id}" data-id="${c.id}"${i===0?' aria-current="true"':''}>${esc(c.aba||c.titulo)}</a>`).join('');
+  menu.innerHTML=CARDAPIO.map(c=>`<section class="cat" id="${c.id}"><header><h2>${esc(c.titulo)}</h2>${c.nota?`<p class="note">${esc(c.nota)}</p>`:''}</header>`+
+    (c.video?`<figure class="dishvid"><video muted loop playsinline preload="none" poster="${esc(c.video.capa)}" aria-label="${esc(c.video.alt)}"><source src="${esc(c.video.mp4)}" type="video/mp4"><source src="${esc(c.video.webm)}" type="video/webm"></video><button type="button" class="vb" aria-label="Tocar vídeo">▶</button></figure>`:'')+
+    (c.colunas?table(c.colunas,c.itens):list(c.itens))+
+    (c.explica?`<div class="explain">${c.explica.map(e=>`<span><b>${esc(e[0])}:</b> ${esc(e[1])}</span>`).join('')}</div>`:'')+
+    (c.rodape?`<div class="pair">${esc(c.rodape)}</div>`:'')+
+    (c.botao?`<a class="btn pri hh-btn" href="${esc(c.botao.href)}" target="_blank" rel="noopener">${esc(c.botao.texto)}</a>`:'')+
+    '</section>').join('');
+
+  // destaques: pratos com foto, imperdíveis primeiro
+  const pool=[];CARDAPIO.forEach(c=>c.itens.forEach(it=>{if(it.foto&&!/^Happy/.test(it.nome))pool.push(it)}));
+  pool.sort((a,b)=>(b.tag==='imperdivel')-(a.tag==='imperdivel'));
+  rail.innerHTML=pool.slice(0,7).map(it=>{const k=FOTOS.findIndex(f=>f.src===it.foto);const p=it.preco||(it.precos?'a partir de '+it.precos[0]:'');
+    return `<button type="button" class="card" data-foto="${k}"><img src="${esc(it.foto)}" alt="" loading="lazy"><div><b>${esc(it.nome)}</b><span>${p?(it.preco?money(p):'R$ '+esc(p.replace('a partir de ',''))+' em diante'):''}</span></div></button>`;}).join('');
+
+  // foto ampliada
+  const lb=document.createElement('dialog');lb.className='lb';lb.setAttribute('aria-label','Foto do prato');
+  lb.innerHTML='<button type="button" class="x" aria-label="Fechar">×</button><img alt=""><div class="cap"><b></b><p></p></div>';
+  document.body.appendChild(lb);
+  const im=lb.querySelector('img'),tb=lb.querySelector('.cap b'),tp=lb.querySelector('.cap p');
+  const openF=k=>{const f=FOTOS[k];if(!f)return;im.src=f.src;im.alt=f.alt;tb.textContent=f.nome;tp.textContent=f.desc;tp.hidden=!f.desc;try{lb.showModal()}catch(e){lb.setAttribute('open','')}};
+  const closeF=()=>{try{lb.close()}catch(e){}lb.removeAttribute('open')};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-foto]');if(b){e.preventDefault();openF(+b.dataset.foto)}});
+  lb.querySelector('.x').addEventListener('click',closeF);
+  lb.addEventListener('click',e=>{if(e.target===lb)closeF()});
+
+  // imagens que faltarem somem sem deixar buraco
+  menu.querySelectorAll('.thumb img').forEach(img=>img.addEventListener('error',()=>{const li=img.closest('.item');img.closest('.thumb').remove();li&&li.classList.remove('has-foto')}));
+
+  // vídeos
+  let reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  const wire=(v,b,auto)=>{let userPaused=false;const sync=()=>{b.textContent=v.paused?'▶':'❚❚';b.setAttribute('aria-label',v.paused?'Tocar vídeo':'Pausar vídeo')};
+    const play=()=>{const r=v.play();r&&r.catch&&r.catch(()=>{})};
+    b.addEventListener('click',()=>{if(v.paused){userPaused=false;play()}else{userPaused=true;v.pause()}});
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+    if(reduce){v.removeAttribute('autoplay');v.pause()}
+    else if(auto&&'IntersectionObserver' in window){const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!userPaused)play()}else if(!v.paused)v.pause()}),{threshold:.3});vio.observe(v)}};
+  menu.querySelectorAll('.dishvid').forEach(f=>wire(f.querySelector('video'),f.querySelector('.vb'),true));
+
+  // abas e links internos rolam sem mudar o endereço
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const s=document.getElementById(a.getAttribute('href').slice(1));s&&s.scrollIntoView({block:'start'})});
+  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}scrollTo(0,0);setTimeout(()=>scrollTo(0,0),50)}
+  const links=[...tabs.querySelectorAll('.tab')];
+  const setActive=id=>links.forEach(a=>{const on=a.dataset.id===id;if(on){a.setAttribute('aria-current','true');const r=a.getBoundingClientRect(),pr=tabs.getBoundingClientRect();if(r.left<pr.left||r.right>pr.right)tabs.scrollLeft+=r.left-pr.left-20}else a.removeAttribute('aria-current')});
+  if('IntersectionObserver' in window){const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('section.cat').forEach(s=>sio.observe(s))}
+
+  // voltar ao topo
+  const t=document.getElementById('totop');const upd=()=>t.classList.toggle('on',scrollY>900);addEventListener('scroll',upd,{passive:true});upd();
+  t.addEventListener('click',()=>scrollTo({top:0}));
+}
 </script>
-
 </body>
 </html>
