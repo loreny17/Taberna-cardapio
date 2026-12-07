@@ -110,7 +110,7 @@ section.cat{padding-top:44px}
 .tbl .h span:nth-child(n+2),.tbl .r .price{text-align:right}
 .tbl .r{border-top:1px solid var(--line)}
 .tbl .c2{color:var(--accent)}
-.vf{all:unset;display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--accent);cursor:zoom-in}
+.vf{all:unset;display:flex;align-items:center;gap:6px;width:max-content;margin-top:8px;padding:5px 12px 5px 10px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;line-height:1.2;font-size:13px;font-weight:700;color:var(--accent);cursor:zoom-in}
 .explain{display:grid;gap:6px;margin-top:12px;font-size:14.5px;color:var(--muted)}
 .explain b{color:var(--ink)}
 .grp{margin-top:30px}
@@ -427,7 +427,7 @@ var CARDAPIO = [
   }).join('')+'</ul>';
   const table=(cols,itens)=>`<div class="tbl"><div class="h"><span>Receita</span><span>${esc(cols[0])}</span><span class="c2">${esc(cols[1])}</span></div>`+itens.map(it=>{
     const k=it.foto?addFoto(it):-1;
-    return `<div class="r"><div>${nameHtml(k,it)}${it.desc?`<p class="desc">${esc(it.desc)}</p>`:''}${k>=0?`<button type="button" class="vf" data-foto="${k}">Ver foto</button>`:''}</div><span class="price">${money(it.precos[0])}</span><span class="price c2">${money(it.precos[1])}</span></div>`;
+    return `<div class="r"><div>${nameHtml(k,it)}${it.desc?`<p class="desc">${esc(it.desc)}</p>`:''}${k>=0?`<button type="button" class="vf" data-foto="${k}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>Ver foto</button>`:''}</div><span class="price">${money(it.precos[0])}</span><span class="price c2">${money(it.precos[1])}</span></div>`;
   }).join('')+'</div>';
 
   const tabs=document.getElementById('tabs'),menu=document.getElementById('menu'),rail=document.getElementById('rail');
