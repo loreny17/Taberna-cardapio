@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Open+Sans:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE: restaurante de vinícola, caloroso e elegante, como uma carta impressa de casa portuguesa.
    IDEA: a carta de mesa: nome, linha pontilhada, preço; fotos grandes só onde vendem o prato.
@@ -47,7 +47,22 @@ button{font:inherit}
 @media (min-width:700px){.hero{min-height:min(80vh,620px)}.hero video{object-position:50% 0%}.hero::after{background:linear-gradient(90deg,rgba(20,18,17,.92) 0%,rgba(20,18,17,.7) 45%,rgba(20,18,17,.2) 100%),linear-gradient(180deg,transparent 60%,rgba(20,18,17,.6))}}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-block:calc(40px + env(safe-area-inset-top,0px)) 36px;display:grid;gap:12px}
 .hero small{font-size:13px;font-weight:600;color:var(--bege)}
-.hero h1{font-size:clamp(40px,10vw,64px);font-weight:800;letter-spacing:-.01em}
+.kick{display:flex;align-items:center;gap:10px}
+.kick i{display:block;width:22px;height:1px;background:var(--bege);opacity:.8}
+.kick i:last-child{display:none}
+.hero h1.title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(54px,15vw,96px);line-height:.92;letter-spacing:.005em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.title .w{display:inline-block;white-space:nowrap}
+.title .it{font-style:italic;font-weight:500;color:#f3e2c4}
+.title .l{display:inline-block}
+.rule{display:flex;align-items:center;gap:10px;width:min(260px,70%);color:var(--bege)}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--bege))}
+.rule i:last-child{background:linear-gradient(90deg,var(--bege),transparent)}
+.rule b{font-size:12px;font-weight:400}
+.scrollcue{position:absolute;z-index:2;left:50%;bottom:16px;translate:-50% 0;display:grid;justify-items:center;gap:6px;color:#efe6d6;text-decoration:none;font-size:11.5px;font-weight:600;opacity:.85}
+.scrollcue i{width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(239,230,214,.7);position:relative}
+.scrollcue i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#efe6d6}
+@media (max-width:699px){.scrollcue{display:none}}
+@media (min-width:700px){.hero .wrap{padding-bottom:84px}}
 .hero p{margin:0;max-width:34em;font-size:16px;color:#efe6d6}
 .hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer}
@@ -128,6 +143,10 @@ section.cat{padding-top:44px}
 .hh-btn{margin-top:16px;width:100%}
 .dishvid{position:relative;margin:16px 0 4px;width:min(64vw,250px);border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:#1b1a19}
 .dishvid video{width:100%;height:100%;object-fit:cover;display:block}
+.scrubhint{display:none}
+.dishvid.scrubbing .vb{display:none}
+.dishvid.scrubbing .scrubhint{display:block;position:absolute;left:0;right:0;bottom:0;padding:22px 12px 12px;text-align:center;font-size:12.5px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));opacity:calc(1 - var(--p,0)*2.5)}
+.dishvid.scrubbing::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--terra);transform-origin:left;transform:scaleX(var(--p,0))}
 .dishvid .vb{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
 
 /* rodapé */
@@ -218,12 +237,54 @@ section.cat{padding-top:44px}
   .js .card.rv{transform:translateX(40px)}
   .js .card.rv.in{transform:none}
   .hero .wrap>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-  .hero .wrap>*:nth-child(2){animation-delay:.12s}.hero .wrap>*:nth-child(3){animation-delay:.24s}.hero .wrap>*:nth-child(4){animation-delay:.36s}.hero .wrap>*:nth-child(5){animation-delay:.48s}
+  .hero .wrap>.kick{animation-delay:.1s}
+  .hero .wrap>.title{animation:none}
+  .title .l{opacity:0;transform:translateY(.45em) rotate(4deg);filter:blur(6px);animation:letter .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.25s + var(--i)*45ms)}
+  @keyframes letter{to{opacity:1;transform:none;filter:none}}
+  .title .it .l{animation:letter .9s cubic-bezier(.2,.8,.2,1) forwards,glint 7s ease-in-out infinite;animation-delay:calc(.25s + var(--i)*45ms),calc(2.4s + var(--i)*70ms)}
+  @keyframes glint{0%,8%,100%{color:#f3e2c4;text-shadow:0 2px 24px rgba(0,0,0,.35)}4%{color:#fff;text-shadow:0 0 18px rgba(255,236,200,.85)}}
+  .hero .wrap>.rule{animation:none}
+  .rule i{transform:scaleX(0);animation:draw .9s cubic-bezier(.2,.8,.2,1) 1.1s forwards}
+  .rule i:first-child{transform-origin:right}.rule i:last-child{transform-origin:left}
+  .rule b{opacity:0;animation:pop .6s 1.05s cubic-bezier(.3,1.6,.5,1) forwards}
+  @keyframes draw{to{transform:scaleX(1)}}
+  @keyframes pop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+  .hero .wrap>p{animation-delay:1.15s}.hero .wrap>.acts{animation-delay:1.3s}.hero .wrap>.facts{animation-delay:1.45s}
+  .hero video{animation:kb 22s ease-in-out infinite alternate}
+  @keyframes kb{from{scale:1}to{scale:1.1}}
+  .scrollcue{animation:up .8s 1.8s both}
+  .scrollcue i::after{animation:wheel 1.8s ease-in-out 2.4s infinite}
+  @keyframes wheel{0%{opacity:0;translate:0 0}30%{opacity:1}100%{opacity:0;translate:0 12px}}
   @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
   .hero video{will-change:transform}
   .thumb img,.card img{transition:transform .5s ease}
   .thumb:hover img,.card:hover img{transform:scale(1.06)}
 }
+
+.xtra{padding-block:44px 8px;display:grid;gap:44px}
+.xtra h2{font-size:clamp(26px,5vw,32px);font-weight:800}
+.xtra .ey{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.xhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}
+.gscore{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.gscore b{font-family:var(--display);font-size:30px;line-height:1}
+.gscore small{display:block;font-size:13px;color:var(--muted)}
+.stars{color:#E0A526;letter-spacing:2px}
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:14px;width:max-content;padding:6px 0}
+.rev{flex:none;width:min(78vw,320px);padding:20px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px var(--line);display:grid;gap:10px;align-content:start}
+.rev p{margin:0;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.rev .more{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}
+.rev .who{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.rev .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--terra)}
+.rev .who b{color:var(--ink);display:block}
+@media (prefers-reduced-motion:no-preference){.track.run{animation:marq var(--dur,60s) linear infinite}.marquee:hover .track{animation-play-state:paused}@keyframes marq{to{transform:translateX(-50%)}}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}}
+.xlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);margin-top:16px}
+.xlink.pri{background:var(--terra);color:#fff;box-shadow:none;margin:0}.xlink svg{width:18px;height:18px}
+.iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.iggrid a{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#1b1a19}
+.iggrid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.iggrid a:hover img{transform:scale(1.06)}
 </style>
 </head>
 <body>
@@ -233,8 +294,9 @@ section.cat{padding-top:44px}
   </video>
   <button type="button" class="vbtn" id="reelBtn" aria-label="Pausar vídeo">❚❚</button>
   <div class="wrap">
-    <small>Restaurante de vinícola portuguesa · Curitiba</small>
-    <h1>Taberna Lusitana</h1>
+    <small class="kick"><i></i>Restaurante de vinícola portuguesa · Curitiba<i></i></small>
+    <h1 class="title" aria-label="Taberna Lusitana"><span class="w">Taberna</span> <span class="w it">Lusitana</span></h1>
+    <span class="rule" aria-hidden="true"><i></i><b>✦</b><i></i></span>
     <p>Comida portuguesa para partilhar, feita para harmonizar com os nossos próprios vinhos.</p>
     <div class="acts">
       <a class="btn pri" href="#degustacao">Ver cardápio</a>
@@ -242,6 +304,7 @@ section.cat{padding-top:44px}
     </div>
     <div class="facts"><span>Av. Sete de Setembro, 6607 · Seminário</span><span>Happy hour qua a sáb, 17h às 19h</span></div>
   </div>
+  <a class="scrollcue" href="#degustacao" aria-label="Descer para o cardápio"><span>Deslize</span><i></i></a>
 </header>
 
 <nav class="tabs" aria-label="Categorias do cardápio"><div class="wrap" id="tabs"></div></nav>
@@ -254,6 +317,18 @@ section.cat{padding-top:44px}
   </div>
   <div id="menu"></div>
 </main>
+
+<div class="wrap xtra">
+  <section id="avaliacoes" hidden>
+    <div class="xhead"><div><span class="ey">Avaliações no Google</span><h2>Quem veio, conta</h2></div><div class="gscore" id="gscore"></div></div>
+    <div class="marquee"><div class="track" id="track"></div></div>
+    <a class="xlink" id="gall" href="https://www.google.com/maps/search/?api=1&amp;query=Taberna%20Lusitana%2C%20Av.%20Sete%20de%20Setembro%2C%206607%2C%20Curitiba" target="_blank" rel="noopener">Ver todas no Google →</a>
+  </section>
+  <section id="instagram" hidden>
+    <div class="xhead"><div><span class="ey">Instagram</span><h2 id="ighandle"></h2></div><a class="xlink pri" id="iglink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5.3 5.2 4 7.9 3.9c1-.1 1.3-.1 4.1-.1zM12 2c-2.7 0-3.1 0-4.1.1C4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg>Seguir</a></div>
+    <div class="iggrid" id="iggrid"></div>
+  </section>
+</div>
 
 <footer class="about">
   <div class="wrap">
@@ -433,7 +508,7 @@ var CARDAPIO = [
   const tabs=document.getElementById('tabs'),menu=document.getElementById('menu'),rail=document.getElementById('rail');
   tabs.innerHTML=CARDAPIO.map((c,i)=>`<a class="tab" href="#${c.id}" data-id="${c.id}"${i===0?' aria-current="true"':''}>${esc(c.aba||c.titulo)}</a>`).join('');
   menu.innerHTML=CARDAPIO.map(c=>`<section class="cat" id="${c.id}"><header><h2>${esc(c.titulo)}</h2>${c.nota?`<p class="note">${esc(c.nota)}</p>`:''}</header>`+
-    (c.video?`<figure class="dishvid"><video muted loop playsinline preload="none" poster="${esc(c.video.capa)}" aria-label="${esc(c.video.alt)}"><source src="${esc(c.video.mp4)}" type="video/mp4"><source src="${esc(c.video.webm)}" type="video/webm"></video><button type="button" class="vb" aria-label="Tocar vídeo">▶</button></figure>`:'')+
+    (c.video?`<figure class="dishvid${c.video.scrub?' hasscrub':''}"${c.video.scrub?` data-scrub="${esc(c.video.scrub)}"`:''}><video muted loop playsinline preload="none" poster="${esc(c.video.capa)}" aria-label="${esc(c.video.alt)}"><source src="${esc(c.video.mp4)}" type="video/mp4"><source src="${esc(c.video.webm)}" type="video/webm"></video><button type="button" class="vb" aria-label="Tocar vídeo">▶</button><figcaption class="scrubhint">Role a página para abrir a tampa</figcaption></figure>`:'')+
     (c.colunas?table(c.colunas,c.itens):(c.itens.length?list(c.itens):''))+
     (c.grupos?c.grupos.map(g=>`<div class="grp ${g.estilo||''}"><h3>${esc(g.titulo)}</h3>${g.nota?`<p class="gnote">${esc(g.nota)}</p>`:''}`+
       (g.estilo==='drinks'?`<div class="drinkbox">${list(g.itens)}</div>`:
@@ -496,7 +571,17 @@ var CARDAPIO = [
     if(reduce){v.removeAttribute('autoplay');v.pause()}
     else if(auto&&'IntersectionObserver' in window){const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!userPaused)play()}else if(!v.paused)v.pause()}),{threshold:.3});vio.observe(v)}};
   wire(document.getElementById('reel'),document.getElementById('reelBtn'),false);
-  menu.querySelectorAll('.dishvid').forEach(f=>wire(f.querySelector('video'),f.querySelector('.vb'),true));
+  menu.querySelectorAll('.dishvid').forEach(f=>{const v=f.querySelector('video');
+    if(f.dataset.scrub&&!reduce){
+      // vídeo acompanha a rolagem: descendo abre a tampa, subindo fecha
+      f.classList.add('scrubbing');v.removeAttribute('loop');v.innerHTML='';v.src=f.dataset.scrub;v.preload='auto';v.load();
+      let dur=0,target=0,curT=0,ready=false;
+      v.addEventListener('loadedmetadata',()=>{dur=v.duration||0;const r=v.play();if(r&&r.then)r.then(()=>v.pause()).catch(()=>{});ready=true;calc()});
+      const calc=()=>{const r=f.getBoundingClientRect(),start=innerHeight,end=innerHeight*0.15-r.height*0.5;
+        let p=(start-r.top)/(start-end);p=Math.max(0,Math.min(1,p));target=p*dur;f.style.setProperty('--p',p)};
+      const loop=()=>{if(ready&&dur){curT+=(target-curT)*0.25;if(Math.abs(target-curT)<0.01)curT=target;if(Math.abs(v.currentTime-curT)>0.02&&!v.seeking)v.currentTime=curT}requestAnimationFrame(loop)};
+      addEventListener('scroll',calc,{passive:true});addEventListener('resize',calc);calc();requestAnimationFrame(loop);
+    }else wire(v,f.querySelector('.vb'),true)});
 
   // abas e links internos rolam sem mudar o endereço
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const s=document.getElementById(a.getAttribute('href').slice(1));s&&s.scrollIntoView({block:'start'})});
@@ -508,6 +593,8 @@ var CARDAPIO = [
   const setActive=id=>(setCta(id),links.forEach(a=>{const on=a.dataset.id===id;if(on){a.setAttribute('aria-current','true');const r=a.getBoundingClientRect(),pr=tabs.getBoundingClientRect();if(r.left<pr.left||r.right>pr.right)tabs.scrollLeft+=r.left-pr.left-20}else a.removeAttribute('aria-current')}));
   if('IntersectionObserver' in window){const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('section.cat').forEach(s=>sio.observe(s))}
 
+  // título: cada letra entra em sequência
+  {let n=0;document.querySelectorAll('.title .w').forEach(w=>{const t=w.textContent;w.textContent='';[...t].forEach(ch=>{const l=document.createElement('span');l.className='l';l.textContent=ch;l.style.setProperty('--i',n++);l.setAttribute('aria-hidden','true');w.appendChild(l)})})}
   // animações de rolagem
   if(!reduce&&'IntersectionObserver' in window){
     document.documentElement.classList.add('js');
@@ -529,6 +616,66 @@ var CARDAPIO = [
   const t=document.getElementById('totop');const upd=()=>t.classList.toggle('on',scrollY>900);addEventListener('scroll',upd,{passive:true});upd();
   t.addEventListener('click',()=>scrollTo({top:0}));
 }
+</script>
+<script>
+(()=>{
+  const INSTAGRAM="tabernalusitana";
+  const NOTA_GOOGLE="4,9";
+  const TOTAL_AVALIACOES="191";
+  const AVALIACOES=[
+     {
+      "nome": "Marta Zancanaro",
+      "estrelas": 5,
+      "quando": "há 9 meses",
+      "texto": "Visitamos o Taberna por acaso. O restaurante tem atmosfera intimista e conta com o atendimento bem personalizado do Eduardo e da Silvana que nos apresentaram muito bem os pratos e as opções dos vinhos especiais da casa que conta com vinícola própria em Portugal. O bacalhau a mil folhas e o bacalhau com natas estavam saborosíssimos e muito bem apresentados. Um excelente achado!"
+     },
+     {
+      "nome": "Ernesto Rodrigues",
+      "estrelas": 5,
+      "quando": "há 4 meses",
+      "texto": "Lugar maravilhoso, bem aconchegante, ótimo atendimento, vinho verde espetacular. Ótimo lugar para conversar. Comemos uma maravilhosa cataplana de bacalhau, vale a pena conferir!"
+     },
+     {
+      "nome": "Zé Mario Rodrigues",
+      "estrelas": 5,
+      "quando": "há 3 anos",
+      "texto": "Ambiente diferenciado na região, muito aconchegante e familiar. Excelentes pratos e porções muito bem servidas. Destaque super positivo para o Bacalhau, que estava maravilhoso e em uma porção bem generosa. Para quem aprecia vinho, existem várias opções de importados, mais especificamente de Portugal. Jantei com esposa e casais de amigos e saímos extremamente satisfeitos. Ao final do jantar, o chef do restaurante veio à mesa, com muito carinho e atenção."
+     },
+     {
+      "nome": "N. Cristiane",
+      "estrelas": 5,
+      "quando": "há um ano",
+      "texto": "Acabamos conhecendo por acaso e foi uma boa surpresa! É um restaurante pequeno, intimista e que surpreende ao longo do atendimento! Nos contaram a história do restaurante que é português, apresentaram os vinhos (fabricados na vinícola lá em Portugal mesmo) e o cardápio! É um restaurante relativamente simples no atender mas com um cardápio generoso e que agrada. Pedimos uma salada de figos, que estava realmente deliciosa, com um presunto de ótima qualidade e sabor. Depois um bacalhau na nata (sugestão pra quem não é fã de bacalhau), ele é muito suave ao paladar, de fácil digestão e não traz aquele gosto forte na boca.. eu que não gosto de bacalhau me surpreendi e teria comido mais! Os pratos são de tamanho bom (dividimos) e de valor justo pela qualidade. Pedimos o vinho da vinícola da casa e também foi uma ótima surpresa, vinho leve, que combinou muito bem com os pratos! Pra fechar a experiência ainda tinha sobremesa e a música ao vivo que era de bom gosto e agradável! Recomendo conhecer, além de provar uma nova gastronomia, ainda prova vinhos não encontrados no mercado convencional! No almoço os pratos do dia tem desconto atrativo!"
+     }
+    ];
+  /* ==================================== */
+  const PRATOS=[
+    {nome:"Bacalhau à Gomes de Sá",foto:"fotos/gomes-de-sa-gadus.jpg",preco:"a partir de R$ 99,00",big:true},
+    {nome:"Sequência de Bacalhau",foto:"fotos/sequencia-bacalhau.jpg",preco:"R$ 169,00 · até 2 pessoas"},
+    {nome:"Bacalhau no Prato Fundido",foto:"fotos/bacalhau-prato-fundido.jpg",preco:"a partir de R$ 169,00"},
+    {nome:"Figos Quentes & Presunto Ibérico",foto:"fotos/figos.jpg",preco:"R$ 89,00"},
+    {nome:"Baba de Camelo",foto:"fotos/baba-de-camelo.jpg",preco:"R$ 25,00"}
+  ];
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  if(AVALIACOES.length){
+    document.getElementById('avaliacoes').hidden=false;
+    const st=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+    const g=document.getElementById('gall').href;
+    if(NOTA_GOOGLE)document.getElementById('gscore').innerHTML=`<b>${esc(NOTA_GOOGLE)}</b><div><span class="stars">${st(parseFloat(NOTA_GOOGLE.replace(',','.'))||5)}</span><small>${TOTAL_AVALIACOES?esc(TOTAL_AVALIACOES)+' avaliações':'no Google'}</small></div>`;
+    else document.getElementById('gscore').remove();
+    const card=r=>`<article class="rev"><span class="stars">${st(r.estrelas||5)}</span><p>“${esc(r.texto)}”</p>${r.texto.length>300?`<a class="more" href="${g}" target="_blank" rel="noopener">Ler no Google →</a>`:''}<div class="who"><span class="av">${esc((r.nome||'?').trim()[0].toUpperCase())}</span><span><b>${esc(r.nome)}</b>${esc(r.quando||'Google')}</span></div></article>`;
+    const html=AVALIACOES.map(card).join(''),tr=document.getElementById('track');
+    tr.innerHTML=html+html.replace(/<article class="rev"/g,'<article class="rev" aria-hidden="true"');
+    tr.style.setProperty('--dur',Math.max(30,AVALIACOES.length*9)+'s');tr.classList.add('run');
+  }
+  if(INSTAGRAM){
+    const url='https://instagram.com/'+encodeURIComponent(INSTAGRAM);
+    document.getElementById('instagram').hidden=false;
+    document.getElementById('ighandle').textContent='@'+INSTAGRAM;
+    document.getElementById('iglink').href=url;
+    document.getElementById('iggrid').innerHTML=['sequencia-tapas','hh-combo-vinico','bacalhau-prato-fundido','combo-nata-ginjinha','couvert','oblivion'].map(f=>`<a href="${url}" target="_blank" rel="noopener" aria-label="Abrir o Instagram"><img src="fotos/${f}.jpg" alt="" loading="lazy"></a>`).join('');
+  }
+})();
 </script>
 </body>
 </html>
